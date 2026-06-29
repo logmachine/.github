@@ -1,4 +1,4 @@
-# Welcome to LogMachine – Centralized, Real‑time Log Collaboration
+# Welcome to LogMachine – Centralized, Real‑time Log Collection
 
 ## Overview
 
@@ -36,19 +36,15 @@ https://github.com/logmachine/[sdk-language]#readme
 
 2. Initialize the client (example in Python)
 
-```py
+```python
 # in your project...
 import logmachine
-lm = logmachine.Client(
-    api_key="YOUR_API_KEY",
-    project_id="YOUR_PROJECT_ID"
-)
+logger = logmachine(central={
+    "api_key": "YOUR_API_KEY",
+    "url": "https://logmachine.org"
+})
 # Send a log entry
-lm.log(
-    level="error",
-    message="Failed to connect to database",
-    context={"host": "db01.example.com", "retry": 3}
-)
+logger.error("Failed to connect to database")
 ```
 
 Similar initialization patterns exist for the other languages; refer to the SDK docs for exact syntax.
@@ -78,8 +74,6 @@ Documentation & Support
     - Full user guide: https://logmachine.org/docs
     - SDK reference: see the individual GitHub READMEs linked above.
     - Contribute or report issues: https://github.com/logmachine
-    - Need more help? Reach out to Buffer Punk support through the docs portal.
-
-    
+    - Need more help? Reach out to Buffer Punk support through https://bufferpunk.com/contact.
 
 ***LogMachine – make your logs work for you, not the other way around.***
